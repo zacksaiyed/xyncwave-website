@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiOpportunityAssessmentRouteImport } from './routes/ai-opportunity-assessment'
 import { Route as CaseStudiesRouteImport } from './routes/case-studies'
@@ -58,6 +59,11 @@ import { Route as DeInsightsErpnextERechnungXrechnungZugferdRouteImport } from '
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -295,6 +301,7 @@ const DeInsightsErpnextERechnungXrechnungZugferdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/ai-opportunity-assessment': typeof AiOpportunityAssessmentRoute
   '/case-studies': typeof CaseStudiesRouteWithChildren
@@ -342,6 +349,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/ai-opportunity-assessment': typeof AiOpportunityAssessmentRoute
   '/contact': typeof ContactRoute
@@ -386,6 +394,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/ai-opportunity-assessment': typeof AiOpportunityAssessmentRoute
   '/case-studies': typeof CaseStudiesRouteWithChildren
@@ -435,6 +444,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$'
     | '/about'
     | '/ai-opportunity-assessment'
     | '/case-studies'
@@ -482,6 +492,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$'
     | '/about'
     | '/ai-opportunity-assessment'
     | '/contact'
@@ -525,6 +536,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$'
     | '/about'
     | '/ai-opportunity-assessment'
     | '/case-studies'
@@ -573,6 +585,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
   AboutRoute: typeof AboutRoute
   AiOpportunityAssessmentRoute: typeof AiOpportunityAssessmentRoute
   CaseStudiesRoute: typeof CaseStudiesRouteWithChildren
@@ -611,6 +624,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -1000,6 +1020,7 @@ const SolutionsRouteWithChildren = SolutionsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
   AiOpportunityAssessmentRoute: AiOpportunityAssessmentRoute,
   CaseStudiesRoute: CaseStudiesRouteWithChildren,

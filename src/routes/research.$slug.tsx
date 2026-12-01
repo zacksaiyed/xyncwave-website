@@ -1,3 +1,4 @@
+import { redirectUnknownSlug } from "../lib/slug-redirect";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { DigitalVisual } from "../components/digital-visuals";
 import { researchMedia } from "../lib/media-registry";
@@ -14,7 +15,7 @@ import { track } from "../lib/analytics";
 export const Route = createFileRoute("/research/$slug")({
   loader: ({ params }) => {
     const paper = getPaperBySlug(params.slug);
-    if (!paper) throw notFound();
+    if (!paper) redirectUnknownSlug("/research", params.slug);
     return { paper };
   },
   head: ({ loaderData }) => {

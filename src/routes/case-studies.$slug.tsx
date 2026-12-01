@@ -1,3 +1,4 @@
+import { redirectUnknownSlug } from "../lib/slug-redirect";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Check, ArrowDown } from "lucide-react";
 import { Breadcrumbs, CTASection, Eyebrow, SectionIntro } from "../components/page-sections";
@@ -12,7 +13,7 @@ import { CaseStudyGlimpse } from "../components/case-study-glimpse";
 export const Route = createFileRoute("/case-studies/$slug")({
   loader: ({ params }) => {
     const study = getCaseStudy(params.slug);
-    if (!study) throw notFound();
+    if (!study) redirectUnknownSlug("/case-studies", params.slug);
     return { slug: study.slug };
   },
   head: ({ params }) => {
