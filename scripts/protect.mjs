@@ -4,6 +4,8 @@
 //     import that brings back its own favicon.ico cannot reach production.
 //  2. Critical code is checked. If a Lovable import removed it, the build FAILS, so Cloudflare keeps serving the
 //     previous good deployment instead of shipping a regression. Fix by restoring the code, then push again.
+// Run `node scripts/protect.mjs --check` right after pasting a Lovable import: it only reports what the import removed
+// (it changes nothing). See docs/lovable-imports.md.
 import { cpSync, existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,14 +13,17 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => (existsSync(join(root, file)) ? readFileSync(join(root, file), "utf8") : "");
 
-// 1. Brand assets
+// 1. Brand assets (skipped in --check mode, which never writes anything)
+const checkOnly = process.argv.includes("--check");
 const lockDir = join(root, "brand-lock", "public");
 let copied = 0;
 for (const name of readdirSync(lockDir)) {
+  const same = existsSync(join(root, "public", name)) && readFileSync(join(root, "public", name)).equals(readFileSync(join(lockDir, name)));
+  if (checkOnly) { if (!same) { console.warn(`[protect] brand asset differs or is missing in public/: ${name} (the build would restore it)`); } continue; }
   cpSync(join(lockDir, name), join(root, "public", name), { force: true });
   copied += 1;
 }
-console.log(`[protect] restored ${copied} brand asset(s) into public/`);
+if (!checkOnly) console.log(`[protect] restored ${copied} brand asset(s) into public/`);
 
 // 2. Critical code
 const checks = [
@@ -31,6 +36,7 @@ const checks = [
   ["src/components/site-shell.tsx", 'to="/search"', "Search button in the site header"],
   ["src/routes/insights.index.tsx", "insight-keyword", "Insights search and topic filter"],
   ["src/components/site-shell.tsx", "menuProps(", "hover-open header menus (close on click, Escape, leave)"],
+  ["src/lib/seo.ts", "robots", "pageHead must accept { robots } so /search stays noindex"],
   ["src/routes/$.tsx", "resolveCatchAll", "301 redirects for old/unknown URLs (catch-all route)"],
   ["src/lib/slug-redirect.ts", "redirectUnknownSlug", "301 redirect helper for unknown slugs"],
   ["src/routes/insights.$slug.tsx", "redirectUnknownSlug", "unknown /insights/<slug> redirects instead of 404"],
