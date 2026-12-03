@@ -24,3 +24,33 @@ Long-form Insights batches extend the shared typed article data and assessment r
 - Case-study concepts use the central media registry's concept flag and shared glimpse renderer; this preserves full compositions and accessible labelling without changing photography consumers.
 - Rate-card placements use one root dialog provider and a route/section allowlist; delivery fails closed until the exact approved private PDF and verified sender are available, without changing white-paper behaviour.
 - Search indexing is hostname-allowlisted in src/lib/indexing.ts: only xyncwave.com hosts are indexable; every other host gets X-Robots-Tag plus robots meta, a sitemap-free robots.txt and a 404 sitemap, so shared code can never noindex production.
+
+## Handoff protocol
+
+Work in this project can be continued by another AI coding agent or on another PC. Handoff notes live in
+`HANDOFF.md` at the repository root. If several separate tasks run in this folder, `HANDOFF.md` is the list of tasks
+and each task has its own `handoff/<work-name>.md`.
+
+### 1. On "continue" or "continue <work-name>"
+
+- If there is a remote, run `git fetch`.
+- If there are no uncommitted changes, pull. If `origin/handoff/wip` has new commits, switch to that branch.
+- If there are uncommitted changes or a conflict, stop and ask.
+- Read the handoff file. If there are several tasks and no name was given, show the list and ask.
+- Compare it with `git status` and `git log`, then report the current state in 3-4 lines.
+
+### 2. While working
+
+- After every meaningful step, update the handoff file without being asked. Do not touch another task's file.
+- Sections: Goal, Done, In progress, Next step, Decisions (why), Tried and failed, Last updated (agent, PC, date/time).
+- Keep it under 100 lines.
+- Never write passwords, keys, tokens or customer data in it.
+
+### 3. On "switching"
+
+- Bring the handoff file fully up to date.
+- If there is no remote, say that nothing was pushed.
+- On `main`/`master` or a branch that deploys live, commit and push on `handoff/wip` instead (if that branch already
+  holds other unmerged work, ask first). Otherwise commit and push the current branch.
+- Never commit secrets or `.env`. Ask about any doubtful file. Never force push.
+- The handoff protocol never pushes at any other time. (`main` deploys the live site: push only when the owner asks.)
