@@ -18,7 +18,12 @@ Portfolio video (meeting notes, 2026-12-04): pushed to main on 2026-12-04.
 Files: public/videos/ (12.5 MB mp4 + poster), src/components/portfolio-video.tsx, src/routes/portfolio.tsx, home section,
 hero link, footer Resources link, sitemap. YouTube upload is the owner's. Upwork project video limit is 60 s (video is 77 s).
 Owner confirmed the draft video is final. Team names now follow the video: Gufran Khan, Furquan Khan, Amaan Siddiqui
-(About page, bylines). Open for the owner: YouTube channel upload; a 60 s cut for Upwork if wanted.
+(About page, bylines). Verified live 2026-12-04. Open: video URL ignores HTTP range requests (seek / iPhone playback
+risk), fix proposed; YouTube channel "Xyncwave Corporation LLP" (@XyncwaveCorporation) created 2026-12-04, video published public 2026-12-04 (https://youtu.be/CzbP9Y6dewM). YouTube found a music claim ("NEXT BIG THING"):
+owner to check the music licence. 60 s Upwork cut if wanted.
+Channel description and 3 links published; banner, picture, contact email still pending (owner uploads images).
+Range-capable video route /media/portfolio-video.mp4 pushed to main on 2026-12-04. Compressed copy
+also saved in the workspace folder "Xyncwave Portfolio Video".
 
 ## Next step
 No open engineering task. Wait for the owner's next request.

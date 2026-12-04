@@ -46,6 +46,7 @@ import { Route as InsightsErpnextImplementationCostTcoGuideRouteImport } from '.
 import { Route as InsightsErpnextZatcaPhase2IntegrationReadinessRouteImport } from './routes/insights.erpnext-zatca-phase-2-integration-readiness'
 import { Route as InsightsTallyToErpnextMigrationUaeRouteImport } from './routes/insights.tally-to-erpnext-migration-uae'
 import { Route as LpSlugRouteImport } from './routes/lp.$slug'
+import { Route as MediaPortfolioVideoDotmp4RouteImport } from './routes/media.portfolio-video[.]mp4'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsTripopsRouteImport } from './routes/products.tripops'
 import { Route as ResearchIndexRouteImport } from './routes/research.index'
@@ -251,6 +252,12 @@ const LpSlugRoute = LpSlugRouteImport.update({
   path: '/lp/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MediaPortfolioVideoDotmp4Route =
+  MediaPortfolioVideoDotmp4RouteImport.update({
+    id: '/media/portfolio-video.mp4',
+    path: '/media/portfolio-video.mp4',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
   id: '/products/',
   path: '/products/',
@@ -340,6 +347,7 @@ export interface FileRoutesByFullPath {
   '/insights/erpnext-zatca-phase-2-integration-readiness': typeof InsightsErpnextZatcaPhase2IntegrationReadinessRoute
   '/insights/tally-to-erpnext-migration-uae': typeof InsightsTallyToErpnextMigrationUaeRoute
   '/lp/$slug': typeof LpSlugRoute
+  '/media/portfolio-video.mp4': typeof MediaPortfolioVideoDotmp4Route
   '/products/tripops': typeof ProductsTripopsRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
@@ -385,6 +393,7 @@ export interface FileRoutesByTo {
   '/insights/erpnext-zatca-phase-2-integration-readiness': typeof InsightsErpnextZatcaPhase2IntegrationReadinessRoute
   '/insights/tally-to-erpnext-migration-uae': typeof InsightsTallyToErpnextMigrationUaeRoute
   '/lp/$slug': typeof LpSlugRoute
+  '/media/portfolio-video.mp4': typeof MediaPortfolioVideoDotmp4Route
   '/products/tripops': typeof ProductsTripopsRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
@@ -435,6 +444,7 @@ export interface FileRoutesById {
   '/insights/erpnext-zatca-phase-2-integration-readiness': typeof InsightsErpnextZatcaPhase2IntegrationReadinessRoute
   '/insights/tally-to-erpnext-migration-uae': typeof InsightsTallyToErpnextMigrationUaeRoute
   '/lp/$slug': typeof LpSlugRoute
+  '/media/portfolio-video.mp4': typeof MediaPortfolioVideoDotmp4Route
   '/products/tripops': typeof ProductsTripopsRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
@@ -486,6 +496,7 @@ export interface FileRouteTypes {
     | '/insights/erpnext-zatca-phase-2-integration-readiness'
     | '/insights/tally-to-erpnext-migration-uae'
     | '/lp/$slug'
+    | '/media/portfolio-video.mp4'
     | '/products/tripops'
     | '/research/$slug'
     | '/solutions/$slug'
@@ -531,6 +542,7 @@ export interface FileRouteTypes {
     | '/insights/erpnext-zatca-phase-2-integration-readiness'
     | '/insights/tally-to-erpnext-migration-uae'
     | '/lp/$slug'
+    | '/media/portfolio-video.mp4'
     | '/products/tripops'
     | '/research/$slug'
     | '/solutions/$slug'
@@ -580,6 +592,7 @@ export interface FileRouteTypes {
     | '/insights/erpnext-zatca-phase-2-integration-readiness'
     | '/insights/tally-to-erpnext-migration-uae'
     | '/lp/$slug'
+    | '/media/portfolio-video.mp4'
     | '/products/tripops'
     | '/research/$slug'
     | '/solutions/$slug'
@@ -621,6 +634,7 @@ export interface RootRouteChildren {
   DeErpnextImplementierungRoute: typeof DeErpnextImplementierungRoute
   GccErpnextImplementationRoute: typeof GccErpnextImplementationRoute
   LpSlugRoute: typeof LpSlugRoute
+  MediaPortfolioVideoDotmp4Route: typeof MediaPortfolioVideoDotmp4Route
   ProductsTripopsRoute: typeof ProductsTripopsRoute
   ResearchSlugRoute: typeof ResearchSlugRoute
   ThankYouTypeRoute: typeof ThankYouTypeRoute
@@ -891,6 +905,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LpSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/media/portfolio-video.mp4': {
+      id: '/media/portfolio-video.mp4'
+      path: '/media/portfolio-video.mp4'
+      fullPath: '/media/portfolio-video.mp4'
+      preLoaderRoute: typeof MediaPortfolioVideoDotmp4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/': {
       id: '/products/'
       path: '/products'
@@ -1064,6 +1085,7 @@ const rootRouteChildren: RootRouteChildren = {
   DeErpnextImplementierungRoute: DeErpnextImplementierungRoute,
   GccErpnextImplementationRoute: GccErpnextImplementationRoute,
   LpSlugRoute: LpSlugRoute,
+  MediaPortfolioVideoDotmp4Route: MediaPortfolioVideoDotmp4Route,
   ProductsTripopsRoute: ProductsTripopsRoute,
   ResearchSlugRoute: ResearchSlugRoute,
   ThankYouTypeRoute: ThankYouTypeRoute,

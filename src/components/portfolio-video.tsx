@@ -5,7 +5,7 @@ import { Button } from "./ui/button";
 
 // The company portfolio video: one source of truth for the file, poster and caption.
 export const PORTFOLIO_VIDEO = {
-  src: "/videos/xwc-portfolio-video.mp4",
+  src: "/media/portfolio-video.mp4", // served with byte ranges by src/routes/media.portfolio-video[.]mp4.ts
   poster: "/videos/xwc-portfolio-poster.jpg",
   title: "See what Xyncwave builds",
   caption:

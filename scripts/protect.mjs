@@ -47,6 +47,7 @@ const checks = [
   ["src/routes/index.tsx", "PortfolioSection", "portfolio video section on the home page"],
   ["src/routes/portfolio.tsx", "VideoObject", "portfolio video page"],
   ["src/components/site-shell.tsx", "Portfolio video", "footer link to the portfolio video"],
+  ["src/components/portfolio-video.tsx", "/media/portfolio-video.mp4", "video must use the range-capable route (iPhone playback)"],
   ["src/routes/__root.tsx", "AppearanceProvider", "dark mode wiring in the root route"],
   ["src/components/site-shell.tsx", "AppearanceControl", "dark mode toggle in the header"],
   ["src/styles.css", "@custom-variant dark", "dark mode variant"],
