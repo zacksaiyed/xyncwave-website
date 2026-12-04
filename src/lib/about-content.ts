@@ -32,13 +32,13 @@ export type TeamMember = { name: string; role: string; image: string; shape: Tea
 
 export const teamMembers: TeamMember[] = [
   { name: "Bhavya", role: "Head of Growth & Strategic Partnerships", image: t1, shape: "portrait", focalPoint: "center 30%" },
-  { name: "Aman Siddiqui", role: "Data Engineer", image: t2, shape: "circle", focalPoint: "center 30%" },
+  { name: "Amaan Siddiqui", role: "Data Engineer", image: t2, shape: "circle", focalPoint: "center 30%" },
   { name: "Mizba Siddiqui", role: "Transformation Delivery Manager", image: t3, shape: "portrait", focalPoint: "center 25%" },
   { name: "Haziq Hasan", role: "Application Modernization Engineer", image: t4, shape: "square", focalPoint: "center 30%" },
   { name: "Omkar Sawant", role: "Data Engineer", image: t5, shape: "circle", focalPoint: "center 30%" },
   { name: "Aadil Gugarman", role: "Growth & Outreach Specialist", image: t6, shape: "portrait", focalPoint: "center 30%" },
-  { name: "Ghufran Khan", role: "Data Engineer", image: t7, shape: "square", focalPoint: "center 30%" },
-  { name: "Furqan Kahn", role: "Data Engineer", image: t8, shape: "portrait", focalPoint: "center 30%" },
+  { name: "Gufran Khan", role: "Data Engineer", image: t7, shape: "square", focalPoint: "center 30%" },
+  { name: "Furquan Khan", role: "Data Engineer", image: t8, shape: "portrait", focalPoint: "center 30%" },
   { name: "Umar Uddin", role: "Cloud & Emerging Technologies Engineer", image: t9, shape: "square", focalPoint: "center 30%" },
 ];
 

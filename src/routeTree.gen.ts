@@ -19,6 +19,7 @@ import { Route as DigitalizationAssessmentRouteImport } from './routes/digitaliz
 import { Route as EngineeringCapacityAssessmentRouteImport } from './routes/engineering-capacity-assessment'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResearchDownloadRouteImport } from './routes/research-download'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -106,6 +107,11 @@ const IndustriesRoute = IndustriesRouteImport.update({
 const InsightsRoute = InsightsRouteImport.update({
   id: '/insights',
   path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -310,6 +316,7 @@ export interface FileRoutesByFullPath {
   '/engineering-capacity-assessment': typeof EngineeringCapacityAssessmentRoute
   '/industries': typeof IndustriesRouteWithChildren
   '/insights': typeof InsightsRouteWithChildren
+  '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
   '/research-download': typeof ResearchDownloadRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -355,6 +362,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/digitalization-assessment': typeof DigitalizationAssessmentRoute
   '/engineering-capacity-assessment': typeof EngineeringCapacityAssessmentRoute
+  '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
   '/research-download': typeof ResearchDownloadRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -403,6 +411,7 @@ export interface FileRoutesById {
   '/engineering-capacity-assessment': typeof EngineeringCapacityAssessmentRoute
   '/industries': typeof IndustriesRouteWithChildren
   '/insights': typeof InsightsRouteWithChildren
+  '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
   '/research-download': typeof ResearchDownloadRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -453,6 +462,7 @@ export interface FileRouteTypes {
     | '/engineering-capacity-assessment'
     | '/industries'
     | '/insights'
+    | '/portfolio'
     | '/privacy'
     | '/research-download'
     | '/robots.txt'
@@ -498,6 +508,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/digitalization-assessment'
     | '/engineering-capacity-assessment'
+    | '/portfolio'
     | '/privacy'
     | '/research-download'
     | '/robots.txt'
@@ -545,6 +556,7 @@ export interface FileRouteTypes {
     | '/engineering-capacity-assessment'
     | '/industries'
     | '/insights'
+    | '/portfolio'
     | '/privacy'
     | '/research-download'
     | '/robots.txt'
@@ -594,6 +606,7 @@ export interface RootRouteChildren {
   EngineeringCapacityAssessmentRoute: typeof EngineeringCapacityAssessmentRoute
   IndustriesRoute: typeof IndustriesRouteWithChildren
   InsightsRoute: typeof InsightsRouteWithChildren
+  PortfolioRoute: typeof PortfolioRoute
   PrivacyRoute: typeof PrivacyRoute
   ResearchDownloadRoute: typeof ResearchDownloadRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -687,6 +700,13 @@ declare module '@tanstack/react-router' {
       path: '/insights'
       fullPath: '/insights'
       preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1029,6 +1049,7 @@ const rootRouteChildren: RootRouteChildren = {
   EngineeringCapacityAssessmentRoute: EngineeringCapacityAssessmentRoute,
   IndustriesRoute: IndustriesRouteWithChildren,
   InsightsRoute: InsightsRouteWithChildren,
+  PortfolioRoute: PortfolioRoute,
   PrivacyRoute: PrivacyRoute,
   ResearchDownloadRoute: ResearchDownloadRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,

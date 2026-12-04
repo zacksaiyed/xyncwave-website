@@ -10,6 +10,7 @@ export const sitemapStaticPaths = [
   "/",
   "/about",
   "/why-xyncwave",
+  "/portfolio",
   "/solutions",
   "/industries",
   "/case-studies",

@@ -14,7 +14,11 @@ forms and email, own database, downloads, SEO, analytics, and features that Lova
   (see `docs/lovable-imports.md`).
 
 ## In progress
-Nothing. The handoff setup (`HANDOFF.md` and the "Handoff protocol" in `AGENTS.md`) is in place.
+Portfolio video (meeting notes, 2026-12-04): pushed to main on 2026-12-04.
+Files: public/videos/ (12.5 MB mp4 + poster), src/components/portfolio-video.tsx, src/routes/portfolio.tsx, home section,
+hero link, footer Resources link, sitemap. YouTube upload is the owner's. Upwork project video limit is 60 s (video is 77 s).
+Owner confirmed the draft video is final. Team names now follow the video: Gufran Khan, Furquan Khan, Amaan Siddiqui
+(About page, bylines). Open for the owner: YouTube channel upload; a 60 s cut for Upwork if wanted.
 
 ## Next step
 No open engineering task. Wait for the owner's next request.
@@ -46,4 +50,4 @@ Owner's own pending items (completion unknown):
 - Never put passwords, keys, tokens or customer data in this file.
 
 ## Last updated
-AI coding agent, owner's Windows PC, 2026-12-03 (time unknown); handoff setup added
+AI coding agent, owner's Windows PC, 2026-12-04; portfolio video analysis

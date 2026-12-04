@@ -7,7 +7,7 @@ import { erpnextDocPaths } from "../lib/erpnext-docs";
 import { isProductionHost } from "../lib/indexing";
 import { SITE_ORIGIN as BASE } from "../lib/site-origin";
 
-const staticPaths = ["/", "/about", "/why-xyncwave", "/solutions", "/solutions/erpnext-implementation", "/industries", "/case-studies", "/case-studies/track-trace", "/case-studies/engineering-capacity", "/insights", "/products", "/research", "/contact", "/start-a-conversation", "/technology-partnership", "/digitalization-assessment", "/ai-opportunity-assessment", "/engineering-capacity-assessment", "/privacy", "/terms"];
+const staticPaths = ["/", "/about", "/portfolio", "/why-xyncwave", "/solutions", "/solutions/erpnext-implementation", "/industries", "/case-studies", "/case-studies/track-trace", "/case-studies/engineering-capacity", "/insights", "/products", "/research", "/contact", "/start-a-conversation", "/technology-partnership", "/digitalization-assessment", "/ai-opportunity-assessment", "/engineering-capacity-assessment", "/privacy", "/terms"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

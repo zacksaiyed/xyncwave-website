@@ -82,7 +82,7 @@ export const deERechnung: ERPDoc = {
 
 export const deDatev: ERPDoc = {
   path: "/de/insights/erpnext-datev-schnittstelle-datenexport", lang: "de", kind: "article", published: "2026-11-12",
-  author: "Aman Siddiqui — Data Engineer",
+  author: "Amaan Siddiqui — Data Engineer",
   eyebrow: "Insights · Finanzbuchhaltung",
   title: "ERPNext und DATEV: Schnittstellen, Datenexport und Finanzbuchhaltung richtig planen",
   seoTitle: "ERPNext DATEV Schnittstelle & Export richtig planen | XWC",

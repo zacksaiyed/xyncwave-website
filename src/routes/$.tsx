@@ -6,7 +6,7 @@ const ALIASES: Record<string, string> = {
   "/home": "/", "/index": "/", "/index.html": "/", "/home.html": "/",
   "/blog": "/insights", "/blogs": "/insights", "/articles": "/insights", "/news": "/insights", "/resources": "/insights", "/knowledge": "/insights",
   "/service": "/solutions", "/services": "/solutions", "/capabilities": "/solutions", "/what-we-do": "/solutions",
-  "/case-study": "/case-studies", "/casestudies": "/case-studies", "/work": "/case-studies", "/portfolio": "/case-studies", "/projects": "/case-studies", "/customers": "/case-studies",
+  "/case-study": "/case-studies", "/casestudies": "/case-studies", "/work": "/case-studies", "/projects": "/case-studies", "/customers": "/case-studies",
   "/industry": "/industries", "/sectors": "/industries",
   "/product": "/products",
   "/whitepapers": "/research", "/white-papers": "/research", "/whitepaper": "/research", "/white-paper": "/research", "/reports": "/research",
